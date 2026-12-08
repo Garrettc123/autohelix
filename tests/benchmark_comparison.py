@@ -50,7 +50,7 @@ def benchmark_comparison():
 
     print("=" * 70)
     print("AUTOHELIX: QUANTUM vs CLASSICAL BENCHMARK")
-    print("="nt 70)
+    print("=" * 70)
     print(f"\n📊 Problem size:")
     print(f"   Services: {len(services)}")
     print(f"   Dependencies: {sum(len(v) for v in dependencies.values())}")
