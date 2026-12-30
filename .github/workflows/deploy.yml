@@ -1,19 +1,16 @@
 name: Auto-Deploy AutoHelix
 on: [push]
+permissions:
+  contents: read
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: '18'
+          python-version: '3.11'  # same as the Dockerfile
       - name: Install dependencies
-        run: npm install
-      - name: Compile Contracts
-        run: npx hardhat compile --force || echo "Compilation skipped/failed"
-      - name: Run Tests
-        run: npx hardhat test || echo "Tests skipped"
-      - name: Deployment Status
-        run: echo "✅ AutoHelix Protocol Verified & Ready"
+        run: pip install -r requirements.txt pytest httpx
+      - name: Run tests
+        run: python -m pytest -q tests
